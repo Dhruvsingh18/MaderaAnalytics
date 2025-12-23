@@ -1,954 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styles.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-        <link rel = "stylesheet" type = "text/css" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-        <title>Portfolio</title>
-    </head>
-    <body>
-        <header>
-            <h1>REINFORCELEARN</h1> 
-            <nav>
+<head>
+    <meta charset="UTF-8">
+    <title>Energy Optimization Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Madera Analytics</h2>
+        <nav>
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="routes.html" class="active">Routes</a>
+        <a href="warehouses.html" class="active">Warehouses</a>
+        <a href="analytics.html" class="active">Analytics</a>
+        <a href="#"class="active">Manual</a>
+        <a href="settings.html" class="active">Settings</a>
     
-                <ul class = "nav_links">
-                <a href="#" onclick="scrollToSection('mainScreen')">HOME</a>
-                <a href="#" onclick="scrollToSection('sectionOne')">OVERVIEW</a>
-                <a href="#" onclick="scrollToSection('Algo')">ALGORITHMS</a>
-                <a href="#" onclick="scrollToSection('hub')">LEARNING HUB</a>
-                <a href="#" onclick="scrollToSection('path')">PATHWAYS</a>
-                <a href="#" onclick="scrollToSection('robot')">SIMULATION</a>
-                <a href="#" onclick="scrollToSection('forHead')">HEADLINES</a>
-                <a href="#" onclick="scrollToSection('sectionThree')">INTERNSEEKER</a>
-               
-               
+    </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <header class="header">
+            <h1>Energy Optimization Overview</h1>
+            <p>Real-time logistics efficiency & sustainability metrics</p>
+        </header>
+
+        <div class = "fade-in">
+        <!-- KPI Cards -->
+        <section class="cards">
+            <div class="card">
+                <h3>Total Energy Usage</h3>
+                <p class="value">1,248 MWh</p>
+                <span class="trend down">▼ 12%</span>
+            </div>
+
+            <div class="card">
+                <h3>Cost Savings</h3>
+                <p class="value">$342,000</p>
+                <span class="trend up">▲ 18%</span>
+            </div>
+
+            <div class="card">
+                <h3>CO₂ Reduction</h3>
+                <p class="value">512 tons</p>
+                <span class="trend up">▲ 22%</span>
+            </div>
+
+            <div class="card">
+                <h3>Avg Route Efficiency</h3>
+                <p class="value">87%</p>
+                <span class="trend up">▲ 6%</span>
+            </div>
+        </section>
+
+    <!---Charts-->
+
+       <section class="charts-grid">
+    <div class="chart-card">
+        <h3>Energy Consumption</h3>
+        <canvas id="energyChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Route Efficiency</h3>
+        <canvas id="routeChart"></canvas>
+    </div>
+</section>
+
+        <!-- Data Panels -->
+        <section class="panels">
+            <div class="panel">
+                <h3>Top Energy-Consuming Routes</h3>
+                <table>
+                    <tr>
+                        <th>Route</th>
+                        <th>Energy (kWh)</th>
+                        <th>Efficiency</th>
+                    </tr>
+                    <tr>
+                        <td>Port → Warehouse A</td>
+                        <td>4,120</td>
+                        <td class="good">High</td>
+                    </tr>
+                    <tr>
+                        <td>Warehouse B → City Hub</td>
+                        <td>5,480</td>
+                        <td class="medium">Medium</td>
+                    </tr>
+                    <tr>
+                        <td>Airport → Distribution C</td>
+                        <td>6,900</td>
+                        <td class="poor">Low</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="panel">
+                <h3>Warehouse Energy Status</h3>
+                <ul class="status-list">
+                    <li><span class="dot green"></span> Warehouse A – Optimal</li>
+                    <li><span class="dot yellow"></span> Warehouse B – Moderate Load</li>
+                    <li><span class="dot red"></span> Warehouse C – High Consumption</li>
                 </ul>
-                <button class="hamburger">
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                  </button>
-            </nav>
-            <div class="cta" onclick="scrollToSection('contact')">
-                <button>Contact</button>
             </div>
-            
-        </header>
-
-        <section class = "mainScreen">
-
-        
-        <div class = "wrapper">
-          <div class="reveal">
-             <h2>The Worlds First</h2> 
-             <h2>Learning AI Incubator</h2>
-             
-              <div class="wrapperBut" onclick="window.location.href='#'">
-                <button onclick="scrollToSection('sectionOne')">Learn More</button>
-                </div>
-            </div>
-             </div>
         </section>
-
-        <section class = "sectionOne">
-
-            <div class="reveal-delay">
-
-             <h3>Overview</h3> 
-             <h4>Learn Reinforcement Learning</h4>
-             </div>
-
-             <div class="reveal-delay">
-            <div class = "box-container">
-            <div class="box">
-
-                 <div class="flip-inner">
-                
-                <div class = "front">
-                <h6 style = "font-size:26px;margin-top:70px; ">What is Reinforcement Learning?</h6>
-    
-                </div>
-
-                <div class = "back">
-          
-    
-                <p style = "margin-top:40px;color:white;">Unlike supervised learning, where the model learns from labeled data, or unsupervised learning, which finds patterns in unlabeled data, reinforcement learning is about learning through trial and error. An agent interacts with an environment and learns a policy to maximize cumulative reward over time.</p>
-               
-                </div>
-                </div>
-            </div>
-        
-            <div class="box">
-                 <div class="flip-inner">
-              <div class = "front">
-                <h6 style = "font-size:26px;margin-top:70px;">What are the Real World Applications of RL?</h6>
-    
-               
-                </div>
-
-                <div class = "back">
-        
-    
-                <p style = "margin-top:60px;color:white;">RL is used in robotics (autonomous control), game AI (like AlphaGo), finance (trading strategies), healthcare (treatment planning), and recommendation systems (personalized content delivery), among others.</p>
-               
-                </div>
-                </div>
-            </div>
-            
-            <div class="box">
-            
-                <div class="flip-inner">
-                 <div class = "front">
-                <h6 style = "margin-top:70px;font-size:26px;">What is an Agent in Reinforcement Learning?</h6>
-    
-              
-                </div>
-
-                <div class = "back">
-               
-    
-                <p style = "margin-top:30px;color:white;">In reinforcement learning, an agent is the entity that makes decisions by interacting with an environment. It observes the current state, takes an action based on a learned policy, and receives feedback in the form of a reward and the next state. The agent's goal is to learn a strategy that maximizes cumulative rewards over time through trial and error. </p>
-               
-                </div>
-                
-               </div>
-            </div>
-
-            </div>
-
-        </section>
-
-        
-
-        <section class = "Algo">
-
-          <div class="reveal-delay">
-             <h3 style = "margin-top:400px; ">Algorithms</h3> 
-             <h4 style = "margin-bottom:-500px;">Find the Different RL Algorithms</h4>
-          </div>
-
-          <div class="reveal-delay">
-            <div class="row">
-  <div class="col">
-    <img src="value.png">
-    
-    <div onclick="window.location.href='https://dhruvssingh18.github.io/Quizer/value.html'"class="layer">
-      
-    </div>
-  </div>
-  <div class="col">
-    <img src="policy.png">
-    <div onclick="window.location.href='https://dhruvssingh18.github.io/Quizer/'" class="layer1">
-      
-    </div>
-  </div>
-  <div class="col">
-    <img src="actor.png">
-    <div onclick="window.location.href='https://dhruvssingh18.github.io/Quizer/actor.html'" class="layer3">
-     
-    </div>
-  </div>
-</div>
-</div>
-        </section>     
-
-        <section>
-
-            <section class = "hub">
-
-              <div class="reveal-delay">
-            <h3>Learning Hub</h3> 
-             <h4>Take a Look Into Our</h4>
-
-             </div>
-
-             <div class="reveal-delay">
-
-             <div class = "card-container">
-                <div class = "cardhold">
-                    <img style = "transform:scale(1.2);"src ="mat.jpg">
-                    <div class = "card-content">
-                        <h3>
-                            Matlab RL
-                        </h3>
-                        <p1>Simple overview of reinforcement learning provided by Matlab</p1>
-
-                        <a href = "https://www.mathworks.com/videos/getting-started-with-reinforcement-learning-1643977291095.html?s_tid=srchtitle_videos_main_5_reinforcement+learning" class = "cardbtn">Read More</a>
-                    </div>
-                </div>
-            
-
-           
-                <div class = "cardhold">
-                    <img style = "transform:scale(1.2);"src="mit.jpg">
-                    <div class = "card-content">
-                        <h3>
-                            MIT
-                        </h3>
-                        <p1>Reinforcement learning coursework, providing sophisticated background from MIT professors.</p1>
-
-                        <a href = "https://www.youtube.com/watch?v=to-lHJfK4pw" class = "cardbtn">Read More</a>
-                    </div>
-                </div>
-             
-
-           
-                <div class = "cardhold">
-                    <img style = "transform:scale(1.2);" src="rein.jpg">
-                    <div class = "card-content">
-                        <h3>
-                            RL Coding
-                        </h3>
-                        <p1>Coding Playlist of Reinforcement Learning using Pythonx</p1>
-
-                        <a href = "https://www.youtube.com/watch?v=yMk_XtIEzH8&list=PLQVvvaa0QuDezJFIOU5wDdfy4e9vdnx-7&index=1" class = "cardbtn">Read More</a>
-                    </div>
-                </div>
-
-                <div class = "cardhold">
-                    <img style = "transform:scale(1.2);"src="game.gif">
-                    <div class = "card-content">
-                        <h3>
-                            RL Game Models 
-                        </h3>
-                        <p1>Design and train reinforcement learning models to master games commonly played by humans.</p1>
-
-                        <a href = "https://www.youtube.com/watch?v=cO5g5qLrLSo&list=PLgNJO2hghbmjlE6cuKMws2ejC54BTAaWV" class = "cardbtn">Read More</a>
-                    </div>
-                </div>
-
-                <div class = "cardhold">
-                    <img style = "transform:scale(1);"src="stan.jpg">
-                    <div class = "card-content">
-                        <h3>
-                            RL Stanford Book
-                        </h3>
-                        <p1>Stanfords published reinforcement learning book by Richard S. Sutton and Andrew G. Barto</p1>
-
-                        <a href = "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf" class = "cardbtn">Read More</a>
-                    </div>
-                </div>
-
-                <div class = "cardhold">
-                    <img style = "transform:scale(1.3);"src ="brunton.jpg">
-                    <div class = "card-content">
-                        <h3>
-                            Advanced
-                        </h3>
-                        <p1>Under Steven Brunton, provides a greater dive into reinforcement learning and real applications. </p1>
-
-                        <a href = "https://www.youtube.com/watch?v=0MNVhXEX9to&list=PLMrJAkhIeNNQe1JXNvaFvURxGY4gE9k74" class = "cardbtn">Read More</a>
-                    </div>
-                </div>
-             </div>
-
-             </div>
-            </section>
-    
-
-            <div class="reveal-delay">
-             <h3>Pathways</h3> 
-             <h4>Learn Reinforcement Learning</h4>
-
-             </div>
-             
-
-
-             <div class="reveal-delay">
-  <section class = "path"></section>           
-  <div class="contain">
-    <main class="row">
-      
-      <!-- Column 1 -->
-      <section class="col">
-        <header class="title">
-          <h3 style= "margin-top:60px;color:white;font-size:2rem;">Education</h3>
-        </header>
-
-        <div class="contents">
-          
-          <div class="box">
-
-            <img src="csail.jpg" alt="Image 1">
-          
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">MIT</h3>
-            <p1>Notable for the CSAIL lab’s work on hierarchical RL and real-world robotic manipulation (e.g., learning policies to control a robotic arm stacking objects using sparse rewards).</p1>
-          </div>
-
-          <div class="box">
-
-             <img src="bair.jpg" alt="Image 1">
-
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">UC Berkeley</h3>
-            <p1>Home to influential RL researchers and labs like Berkeley AI Research (BAIR), advancing algorithms such as Soft Actor-Critic and model-based RL.</p1>
-          </div>
-
-          <div class="box">
-
-             <img src="carn.jpg" alt="Image 1">
-            
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">Carnegie Mellon</h3>
-            <p1>Applies RL in multi-agent systems and autonomous vehicles (e.g., autonomous racing bots in the TORCS simulator); home to research on safe exploration and RL for human-AI collaboration.</p1>
-          </div>
-
-          <div class="box">
-
-             <img src="stand.jpg" alt="Image 1">
-           
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">Stanford University</h3>
-            <p1>Known for combining RL with vision and language (e.g., learning robotic tasks from natural language instructions); also explores RL for prosthetics in OpenAI Gym.</p1>
-          </div>
-
-          <div class="box">
-           
-             <img src="george.jpg" alt="Image 1">
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">Georgia Tech</h3>
-            <p1>Focuses on RL for real-world robotics using simulation-to-reality transfer (Sim2Real), such as drones learning to navigate through RL with visual feedback.</p1>
-          </div>
-      
-        </div>
-      </section>
-
-      <!-- Column 2 -->
-      <section class="col">
-        <header class="title">
-           <h3 style= "margin-top:60px;color:white;font-size:2rem;">Career Pathways</h3>
-        </header>
-
-        <div class="contents">
-          <div class="box">
-           <img style = "transform: scale(1.02);" src ="ibm.jpeg " alt="Image 1">
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">RL Research Scientist</h3>
-            <p1>Designs novel policy gradient or actor-critic algorithms, benchmarks them on environments like OpenAI Gym, Isaac Gym, or MetaWorld, and publishes in conferences like NeurIPS and ICLR.</p1>
-          </div>
-
-          <div class="box">
-
-            <img src ="robot.jpeg " alt="Image 1">
-           
-            <h3 style = "color:#6C3BAA;font-family:Poppins;">Robotics Engineer</h3>
-            <p1>Implements RL-based motion control (e.g., using PPO or SAC to train robotic arms in PyBullet or real-world UR5 arms to learn grasping policies).</p1>
-          </div>
-
-
-          <div class="box">
-            <img src ="auto.jpeg " alt="Image 1">
-    
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">Autonomous Vehicle Engineer</h3>
-            <p1>Applies RL to teach cars to make split-second decisions, like merging, yielding, or overtaking in CARLA simulator environments or Tesla’s Dojo-like systems.</p1>
-          </div>
-
-
-          <div class="box">
-       
-            <img src ="opti.gif " alt="Image 1">
-
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">Logistics Optimization Engineer</h3>
-            <p1>Uses Deep Q-Networks (DQN) or Multi-agent RL for warehouse robot coordination, inventory picking, and dynamic route planning in delivery fleets.</p1>
-          </div>
-
-          <div class="box">
-       
-            <img src ="data.jpg " alt="Image 1">
-
-             <h3 style = "color:#6C3BAA;font-family:Poppins;">Healthcare Data Scientists</h3>
-            <p1>Uses contextual bandits and offline RL to optimize sepsis treatment plans in ICU patients using datasets like MIMIC-III, or to personalize drug dosing in clinical trials.p1>
-          </div>
-        </div>
-      </section>
-
     </main>
-  </div>
-
-  </div>
-</section>
-
-
-<div class="reveal-delay">
-<section>
-  <div class="code-row">
-    <img src="python.png" alt="Image 1">
-     <img src="visual.png" alt="Image 1">
-     <img src="pytorch.png" alt="Image 1">
-    <img src="tensor.png" alt="Image 1">
-    <img src="open.png" alt="Image 1">
-    <img src="bullet.png" alt="Image 1">
-    <img style = "transform:scale(1.6); " src="isaac.png" alt="Image 1">
-  </div>
 </div>
-</section>
-
-<div class="reveal-delay">
-<section>
-  <h3>Reinforcement Playground</h3> 
-    <h4 style>Try out a Reinforcement Learning Agents</h4>
-
-    <div class = "game">
-    <img src="catcher.png" alt="Image 1">
-
-    
-    
-    <img src="trainer.png" alt="Image 1">
 </div>
 
-</section>  
-
-</div>
-
-
-
-
-<section class = "projects">
-  <h3>Github RL Projects</h3> 
-    <h4 style>Open Source Github Projects</h4>
-    
-    <div class = "git-contain">
-    <div class = "outer-rectangle">
-    <div class="inline-headers">
-
-
-  <h3>Git Projects</h3>
-  
-</div>
-<h4>Open Source Github Projects</h4>
-<div class="gitBut" onclick="window.location.href='https://github.com/topics/reinforcement-learning'">
-                <button onclick="window.location.href='https://github.com/topics/reinforcement-learning'">Learn More</button>
-                </div>
-
-
-    <div class="git-projects"style = "position:absolute; left:600px; top:7400px; " onclick="window.location.href='https://github.com/topics/reinforcement-learning'"k>
-    Learning Projects
-  </div>
-  
-  <div style = "position:absolute; left:1060px; top:7400px; " class="git-projects"onclick="window.location.href='https://github.com/MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning'">
-    RL Math Textbook
-  </div>
-
-  </div>
-  </div>
-
-</section>
-
-
-
-<section class = "robot">
-   <h3>Robotics Simulations</h3> 
-   <h4 style>Train in Physics Based Environment</h4>
-
-   <div class = "simImg">
-   <img src="sim.gif" alt="Research Image">
-  </div>
-
-  <div class = "simText">
-    <h3>Why Simulation?</h3> 
-    <h4 style>Simulating a robot before real performance on a physical robot is crucial for testing and development. Deploying a reinforcement learning policy and tuning your robot to in a simulative environment allow you to mimic real world scenarios and test different situations through computation over real-life testing. These can be run in parallel, and faster than real time training. By simulating in a controlled environment, you are able to replicate real-world physics while approaching your end-goal efficiently </h4>
-
-  </div>
-
-  <div class = "simSep">
-    <h4>A robotics simulation is a virtual environment that mimics real-world physics, sensor feedback, and robot kinematics/dynamics. Simulations are built using engines like Gazebo, PyBullet, Isaac Sim, MuJoCo, or Webots, and often work with ROS/ROS2.</h4>
-  </div>
-
-  <div class = "simImg2"> 
-    <img src="arch.png" alt="Research Image">
-  </div>  
-
-  <div class = "archText">
-    <h3 style>Simulation Worflow</h3> 
-    <h4 style>
-To simulate a robot with reinforcement learning, you always have a workflow planned on how to achieve your end goal. It begins my importing/modeling your robot and environment in a robotic simulator such as Isaac Sim, Gazebo, etc. Consider and tune to the physics of robot properties, as well as external inputs such as sensors(lidar, etc) if any. Then, set up an observation space, where at time-steps, your robot(reinforcement agent) is provided with these inputs(joints, sensor readings). These observations are feed to an FL algorithm depending on your interest, and decide to do an action based on the environment, where rewards are given based on success/failure. Continuously do this over many episodes to allow the robot to learn the reinforcement policy(algorithm) given, allowing for more efficient results. Additionally, you can accelerate training by running parallel, and even use domain randomization to improve the overall robustness. Once achieved, you can deploy the policy to a real-world robot(SIm2Real). </h4>
-
-  </div>
-
-  <div class = "simSep">
-    <h4 style = "margin-top:-1250px;">When deciding what policy you want for your robot, decide what the end goal(what you aim to achieve) and associate your policy on that. Additionally, the recommended simulator I would suggest is Isaac Sim, however, it requires at minimum a NVIDIA GeForce RTX 3070, with a 4080 as the recommended.</h4>
-  </div>
-
-
-  <div class = "ytVid">
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/BFiBZI3nqhQ?si=q92DU443lAbYVUrv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/pSY0Gb5b5kI?si=nb4qQSbA3xfdtTfX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-
-
-</section>
-
-
-<div class="reveal-delay">
-<div class = research-head>
-   <h3>Research Headlines</h3> 
-    <h4 style>Latest Breakthroughs in RL Research</h4>
-
-    </div>
-
-    </div>
-
-<section class = "forHead"></section>    
-
-<section id="research">
-
-  <div class="reveal-delay">
-
-  <div class="research-contain">
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="aloha.jpg" alt="Research Image">
-        <p1 class="research-tag" style = "left:10px; ">Robotics</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">RL With ALOHA</h3>
-        <p1>This work shows that combining large-scale data on ALOHA 2 with Diffusion Policies enables effective imitation learning for complex bimanual manipulation. It outperforms state-of-the-art methods on eight challenging real and simulated tasks.</p1>
-        <div class="research-but">
-          <a href="https://arxiv.org/html/2410.13126v1" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="serl.jpg" alt="Research Image">
-        <p1 class="research-tag" style = "left:380px;">Robotics</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">SERL</h3>
-        <p1> 
-SERL is a ready-to-use software suite for robotic RL, featuring sample efficient off-policy algorithms, various reward specification methods, and advanced controller for popular robots. It includes example tasks such as PCB assembly, cable routing, and reset-freeobject relocation. </p1>
-        <div class="research-but">
-          <a href="https://serl-robot.github.io/" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="swarm.jpg" alt="Research Image">
-        <p1 class="research-tag" style = "left:754px;">Multi-Agents</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">Multi-RL Swarm Nav</h3>
-        <p1>
-This work combines multi-agent reinforcement learning and neuro-evolution to develop efficient swarm navigation in indoor environments. A compact visual encoder enables low-cost robots to outperform individual policies in obstacle avoidance and exploration.</p1>
-        <div class="research-but">
-          <a href="https://ieeexplore.ieee.org/document/10570010" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="noisy.jpg" alt="Research Image">
-        <p1 class="research-tag" style = "left:1124px;">Coming Soon</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">RL Localization</h3>
-        <p1>This work enhances visual reinforcement learning by integrating a hard attention module for robust, noise-resistant localization. The hierarchical multi-agent framework improves explainability and performance across tasks.</p1>
-        <div class="research-but">
-          <a href="https://www.sciencedirect.com/science/article/abs/pii/S0952197625009984" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  </div>
-</section>
-
-
-<div class="reveal-delay">
-<div class = event-head>
-   <h3>Event Headlines</h3> 
-    <h4 style>Latest Breakthroughs in RL Research</h4>
-
-    </div>
-    </div>
-
-
-<section id="research">
-
-  
-<div class="reveal-delay">
-  <div class="research-contain">
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="alberta.png" alt="Research Image">
-        <p1 class="research-tag" style = "left:10px; ">Aug 9th - 12th</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">RLC 2025</h3>
-        <p1>The second Reinforcement Learning Conference (RLC) will take place from August 5th to 9th, 2025, at CCIS, the University of Alberta, Edmonton, AB, Canada.<p1>
-        <div class="research-but">
-          <a href="https://rl-conference.cc/2024/" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="iclr.jpg" alt="Research Image">
-        <p1 class="research-tag" style = "left:380px;">Development</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">ICLR</h3>
-        <p1>The International Conference on Learning Representations (ICLR) is the premier gathering of professionals dedicated to the advancement of the branch of artificial intelligence called representation learning.</p1>
-        <div class="research-but">
-          <a href="https://iclr.cc/" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="conf.jpg" alt="Research Image">
-        <p1 class="research-tag" style = "left:754px;">Sep 17th - 18th</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">The AI Conference</h3>
-        <p1>The AI Conference
-Shaping the future of AI. Share 2 days with the brightest minds in AI
-Get full access to all sessions, panels, network mixers, and sponsor presentations.
-
-2 DAYS | 4 TRACKS | 100+ SPEAKERS</p1>
-        <div class="research-but">
-          <a href="https://aiconference.com/?utm_source=GoogleAds&utm_campaign=USA-Exact&utm_medium=Search&utm_content=731652286314&utm_term=upcoming%20ai%20conferences&campaignid=20299733210&adgroupid=152116617282&adid=731652286314&gad_source=1&gad_campaignid=20299733210&gbraid=0AAAAApqFe9yhpEA7_4gl4rv_ZAFy9vexV&gclid=CjwKCAjwqKzEBhANEiwAeQaPVV_qXxZVAcIarzvcIowy35HBCTHE4E6JqBDguVmOHimJYc6iGSqnqRoCUeAQAvD_BwE" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="research-card">
-      <div class="research-image">
-        <img src="rl.jpg" alt="Research Image">
-        <p1 class="research-tag" style = "left:1124px;">Index</p1>
-      </div>
-      <div class="research-content">
-        <h3 class="research-title">RL Conferences</h3>
-        <p1>The Conference Index contains all upcoming Machine Learning and Reinforcement Learning Conferences by Month from 2025 - 2027.</p1>
-        <div class="research-but">
-          <a href="https://conferenceindex.org/conferences/reinforcement-learning" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-  </div>
-</section>
-
-
-
-         <section class = "sectionThree">
-
-
-          <div class="reveal-delay">
-            <h3 style = "margin-top:-100px; ">InternSeeker</h3> 
-             <h4 style = "margin-bottom:-500px;">Figure out the Best Plan for You</h4>
-
-             </div>
-
-
-             <div class="reveal-delay">
-
-  
-
-</div>
-
-<section>
-<div style = "margin-top:720px;"class="section-layout">
-    <!-- Left Side - Cards -->
-    <div class="intern-grid">
-      <div class="card">
-        
-        <h3 class = "resources-content">Cover Letter</h3>
-        <p>A cover letter is a formal document tailored to a specific company and role, highlighting your skills, experiences, and motivation for applying.</p>
-      <a href="https://academicsuccess.ucf.edu/explearning/wp-content/uploads/sites/12/2021/09/Cover-Letter-Samples.pdf" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-      </div>
-      <div class="card">
-
-        <h3 class = "resources-content">Cold Emails</h3>
-        <p>A cold email is an unsolicited message you send directly to professionals or companies to introduce yourself and inquire about potential internship opportunities.</p>
-      <a href="https://drive.google.com/file/d/1YGzrwH1no1bvSCOYLD7Ao5q4RFGDi18B/view?usp=sharing" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-      </div>
-      <div class="card">
-    
-        <h3 class = "resources-content">InternSeeker</h3>
-        <p>The InternSeeker tool lets users enter a location to instantly find robotics companies, showing their names, websites, and locations in a clean, searchable table.</p>
-      <a href="http://localhost:4000" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-      </div>
-    </div>
-
-    
-  </div>
-
-  
-   <div style = "margin-left:30px;margin-top:40px; "class = "simImg">
-   <img style = "border: 4px solid #6C3BAA;border-radius:5px;"src="intern.jpg" alt="Research Image">
-  </div>
-
-  <div class = "simText">
-    <h3 style = "margin-top:3880px;font-size:28px;margin-left:-30px;; ">Internships</h3> 
-    <h4 style = "margin-left:370px;margin-top:-60px;">
-
-Internships are an important aspect to gaining professional, real-application experience of your work. Internships are an excellent way to additionally develop practical industry skills why also learning from mentors and experts in work for their field. However, many find challenges finding and getting an opportunity to have an internship, which can limit further growth than what self-learning. Above are the necessary resources I used in my own internship-finding experience.</h4>
-
-  </div>
-  
-</section>
-
-</div>
-         </section>
-
-<div class="reveal-delay">
-
-<section style = "margin-top:-200px;">
-  <h3>Resources</h3>
-<h4>The Help For Your RL Journey</h4>
-
-<div class="section-layout">
-    <!-- Left Side - Cards -->
-    <div class="card-grid">
-      <div class="card">
-        <img src="git1.webp" alt="Research Image">
-        <h3 class = "resources-content">Github</h3>
-        <p>Github has thousands of open-repositories and coding projects dedicated towards reinforcement learning to view. </p>
-      <a href="https://github.com/search?q=reinforcement%20learning&type=repositories" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-      </div>
-      <div class="card">
-        <img src="science.webp" alt="Research Image">
-        <h3 class = "resources-content">Science Direct</h3>
-        <p>View the most recent research in reinforcement learning and the applications in the real world on Science Direct</p>
-      <a href="https://www.sciencedirect.com/search?qs=reinforcement+learning" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-      </div>
-      <div class="card">
-        <img src="mats.png" alt="Research Image">
-        <h3 class = "resources-content">Matlab</h3>
-        <p>Matlab is a powerful toolbox and learning platform that makes it preferable for reinforcement learning.</p>
-      <a href="https://www.mathworks.com/products/reinforcement-learning.html" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-      </div>
-      <div class="card">
-        <img src="kaggle.png" alt="Research Image">
-        <h3 class = "resources-content">Kaggle</h3>
-        <p>Kaggle provides thousands of open-source datasets and learning resources in different fields for users to train their AI algorithms.</p>
-      <a href="https://www.kaggle.com/datasets" class="btn" target="_blank" style="padding: 9px 30px; background-color:#6C3BAA; transition: background-color 0.3s ease; border:none; cursor:pointer; border-radius:5px; font-family: Poppins; font-weight:600; font-size: 15px; color:whitesmoke; text-decoration: none; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);"
-            onmouseover="this.style.backgroundColor='#B069DB'"
-            onmouseout="this.style.backgroundColor='#6C3BAA'">
-            Read More</a>
-      </div>
-    </div>
-
-    
-
-    <!-- Right Side - Text Lines -->
-    <div class="text-block">
-      <h3 style = "margin-left:221px;margin-bottom:35px;">RL Libraries</h3>
-      <h4>Reinforcement learning are great tools to utilize in your RL pursuit. These libraries are used to simplify development, training, and evaluation of reinforcement learning agents. With pre-built implementations, these are amazing tools to help remove the complexity of that comes with RL. Popular RL libraries include RLlib, Stable Baselines3, Gymnasium(OpenAI), Keras-RL2. 
-</h4>
-
-     <div class="ResourceBut" onclick="window.location.href='#'">
-                <button onclick="window.location.href='#'">Learn More</button>
-                </div>
-    </div>
-  </div>
-  
-</section>
-
-</div>
-
-
-
-        
-         </section>
-
-         
-
-
-         <section class = "contact" id = "contact">
-    
-         <div class = contacthead>
-          <h3>Contact Us</h3> 
-            <h4 style = "margin-top: 100px;" class = "ptext">Wanna Chat?</h4>
-        </div>
-            
-           
-
-            <div class="reveal-delay">
-        <div class="formcarry-container">
-
-            <form action="https://api.web3forms.com/submit" method="POST" class="formcarry-form">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" name="fullName" required />
-                <input type="hidden" name="access_key" value="40d6e5f8-4df6-464f-bf09-734c0fde0ae8">
-      
-      
-              <label for="email">Your Email Address</label>
-              <input type="email" id="email" name="email" required />
-      
-              <label for="message">Your Message</label>
-              <textarea name="message" id="message" cols="30" rows="10"></textarea>
-                 <button type="submit" class = "contactbut" style = "border-radius:6px; transition: all 0.3s ease 0s; font-family: Inter, sans-serif;font-weight:600;font-size: 16px;margin-bottom:110px; background-color:#6C3BAA;
-  color:white;
-  border-color:white; 
-  border-width: 3px;
-  border-style: solid;"
-  
-    onmouseover="this.style.cssText='background-color:white; color:#6C3BAA; border-color:#6C3BAA; border-width: 3px; border-style: solid; transition: all 0.3s ease 0s;margin-bottom:110px; '"
-  onmouseout="this.style.backgroundColor='#6C3BAA'; this.style.color='white'; this.style.borderColor='white';">Send</button>
-            </div>
-            </form>
-          </div>
-
-        </div>
-
-          <div class="gameBut" onclick="window.location.href='https://dhruvssingh18.github.io/catcher/'">
-                <button onclick="window.location.href='https://dhruvssingh18.github.io/catcher/'">Play</button>
-                </div>
-
-
-        </section>
-
-        <div class="gameBut1" onclick="window.location.href='https://dhruvssingh18.github.io/catcher/'">
-                <button onclick="window.location.href='https://dhruvssingh18.github.io/catcher/'">Play</button>
-                </div>
-
-                
-  
-
-        <section id = "footer">
-
-          <footer class = "footer">
-            <div class = "footer-contain">
-              <div class = "footer-row">
-                <div class = "footer-col">
-
-                  <div class="reveal-delay">
-                  <div class = "footer-title">
-                  <h4>Site Map</h4>
-                  </div>
-                  
-                <ul>
-  <li><a onclick="scrollToSection('mainScreen', event)">HOME</a></li>
-  <li><a onclick="scrollToSection('sectionOne', event)">OVERVIEW</a></li>
-  <li><a onclick="scrollToSection('Algo', event)">ALGORITHMS</a></li>
-  <li><a onclick="scrollToSection('hub', event)">LEARNING HUB</a></li>
-  <li><a onclick="scrollToSection('path', event)">PATHWAYS</a></li>
-  <li><a onclick="scrollToSection('robot', event)">SIMULATION</a></li>
-  <li><a onclick="scrollToSection('forHead', event)">HEADLINES</a></li>
-  <li><a onclick="scrollToSection('sectionThree', event)">INTERNSEEKER</a></li>
-  <li><a onclick="scrollToSection('contact', event)">CONTACT</a></li>
-</ul>
-
-                  </div>
-                </div>
-
-                <div class = "footer-col">
-
-                  <div class="reveal-delay">
-                  <div class = "footer-title">
-                  <h4>Company</h4>
-                  </div>
-                  
-                  <ul>
-                    <li><a onclick = "scrollToSection('mainScreen', event)">About Us</a></li>
-                    <li><a onclick = "scrollToSection('mainScreen', event)">Site Map</a></li>
-                   
-
-                  </ul>
-
-                  </div>
-                </div>
-
-                <div class = "footer-col">
-
-                  <div class="reveal-delay">
-                  <div class = "footer-title">
-                  <h4>Resources</h4>
-                  </div>
-                  
-                  <ul>
-                    <li><a href = "https://www.mathworks.com/products/matlab.html">MatLab</a></li>
-                    <li><a href = "https://www.sciencedirect.com/">Science Direct</a></li>
-                    <li><a href = "https://github.com/">GitHub</a></li>
-                    <li><a href = "https://www.kaggle.com/">Kaggle</a></li>
-                   
-
-                  </ul>
-
-                  </div>
-                </div>
-
-                <div class = "footer-col">
-                  <div class="reveal-delay">
-                  <h4>Socials</h4>
-
-                  <div class = "social-links">
-
-                  <a href="https://www.instagram.com/dhruvv_singh18/"><i class="fab fa-instagram"></i></a>
-                  <a href="https://www.linkedin.com/in/dhruv-singh-448149312/"><i class="fab fa-linkedin-in"></i></a>
-                  </div>
-                  </div>
-                  
-                
-                </div>
-              </div>
-            </div>
-          </footer>
-          
-        </section>
-
-
-
-
-        <script src="https://unpkg.com/scrollreveal"></script>
-
-         <script src="main.js"></script>
-    </body>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const energyCtx = document.getElementById('energyChart');
+
+new Chart(energyCtx, {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+            label: 'Energy Usage (MWh)',
+            data: [240, 220, 210, 190, 175, 160],
+            borderWidth: 3,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+
+const routeCtx = document.getElementById('routeChart');
+
+new Chart(routeCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Optimized', 'Moderate', 'Inefficient'],
+        datasets: [{
+            data: [62, 25, 13]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+
+</body>
 </html>

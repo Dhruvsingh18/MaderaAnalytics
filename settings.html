@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings | Madera Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+       <h2>Madera Analytics</h2>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="routes.html">Routes</a>
+            <a href="warehouses.html">Warehouses</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="#"class="active">Manual</a>
+            <a class="active">Settings</a>
+           
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <h1>System Settings</h1>
+            <p>Manage preferences and thresholds</p>
+        </header>
+
+        <div class="panel">
+            <form class="settings-form">
+                <label>
+                    Energy Alert Threshold Limit (kWh)
+                    <input type="number" value="5000">
+                </label>
+
+                <label style = margin-left:10px;>
+                    Optimization Mode
+                    <select style = margin-left:10px;>
+                        <option>Balanced</option>
+                        <option>Cost Saving</option>
+                        <option>Carbon Reduction</option>
+                    </select>
+                </label>
+
+                <label style = margin-left:10px;>
+                    Enable AI Recommendations
+                    <input type="checkbox" checked>
+                </label>
+
+                <button type="submit" style = "margin-left:10px;width:200px;border-radius: 8px;">Optimize Settings</button>
+            </form>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

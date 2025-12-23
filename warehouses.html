@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warehouses | LogiEnergy</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Madera Analytics</h2>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="routes.html">Routes</a>
+            <a class="active">Warehouses</a>
+            <a href="analytics.html">Analytics</a>
+            <a href="#"class="active">Manual</a>
+            <a href="settings.html">Settings</a>
+    
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <h1>Warehouse Energy Usage</h1>
+            <p>Live facility-level energy monitoring</p>
+        </header>
+
+        <div class = "fade-in ">
+        <section class="cards">
+            <div class="card">
+                <h3>Warehouse A</h3>
+                <p class="value">320 MWh</p>
+                <span class="trend up">Efficient</span>
+            </div>
+
+            <div class="card">
+                <h3>Warehouse B</h3>
+                <p class="value">410 MWh</p>
+                <span class="trend down">High Load</span>
+            </div>
+
+            <div class="card">
+                <h3>Warehouse C</h3>
+                <p class="value">510 MWh</p>
+                <span class="trend down">Critical</span>
+            </div>
+        </section>
+
+        <section class="charts-grid-3">
+    <div class="chart-card">
+        <h3>Warehouse A – Energy Trend</h3>
+        <canvas id="whAChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Warehouse B – Energy Trend</h3>
+        <canvas id="whBChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Warehouse C – Energy Trend</h3>
+        <canvas id="whCChart"></canvas>
+    </div>
+
+</section>
+
+<section class="charts-grid-3">
+    <!-- Warehouse A -->
+    <div class="chart-card">
+        <h3>Warehouse A – Energy Breakdown</h3>
+        <canvas id="whABreakdown"></canvas>
+    </div>
+
+
+    <!-- Warehouse B -->
+    <div class="chart-card">
+        <h3>Warehouse B – Energy Breakdown</h3>
+        <canvas id="whBBreakdown"></canvas>
+    </div>
+
+     <div class="chart-card">
+        <h3>Warehouse C – Energy Breakdown</h3>
+        <canvas id="whCBreakdown"></canvas>
+    </div>
+
+     <div class="alert-card success">
+        <h3>Warehouse A – Status</h3>
+        <ul>
+            <li>✅ Operating within optimal thresholds</li>
+            <li>💡 Maintain current HVAC scheduling</li>
+            <li>📊 Reassess lighting automation monthly</li>
+        </ul>
+    </div>
+
+    <div class="alert-card warning">
+        <h3>Warehouse B – Action Required</h3>
+        <ul>
+            <li>⚠️ Elevated HVAC energy usage</li>
+            <li>🔧 Inspect insulation and door seals</li>
+            <li>🕒 Shift heavy operations off-peak</li>
+        </ul>
+    </div>
+
+    <div class="alert-card danger">
+        <h3>Warehouse C – Critical Alert</h3>
+        <ul>
+            <li>🚨 Energy consumption exceeds limits</li>
+            <li>❄️ Reduce HVAC runtime immediately</li>
+            <li>⚙️ Audit machinery efficiency</li>
+            <li>📉 Consider temporary load shedding</li>
+        </ul>
+    </div>
+
+    <!-- Warehouse C -->
+   
+
+    
+</section>
+    </main>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: { display: false }
+    }
+};
+
+new Chart(document.getElementById('whAChart'), {
+    type: 'line',
+    data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        datasets: [{
+            data: [60, 58, 55, 54, 52],
+            borderWidth: 3
+        }]
+    },
+    options: chartOptions
+});
+
+new Chart(document.getElementById('whBChart'), {
+    type: 'line',
+    data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        datasets: [{
+            data: [78, 82, 85, 83, 80],
+            borderWidth: 3
+        }]
+    },
+    options: chartOptions
+});
+
+new Chart(document.getElementById('whCChart'), {
+    type: 'line',
+    data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        datasets: [{
+            data: [95, 98, 102, 105, 110],
+            borderWidth: 3
+        }]
+    },
+    options: chartOptions
+});
+
+const breakdownOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: { position: 'bottom' }
+    }
+};
+
+new Chart(document.getElementById('whABreakdown'), {
+    type: 'doughnut',
+    data: {
+        labels: ['HVAC', 'Lighting', 'Equipment'],
+        datasets: [{ data: [45, 30, 25] }]
+    },
+    options: breakdownOptions
+});
+
+new Chart(document.getElementById('whBBreakdown'), {
+    type: 'doughnut',
+    data: {
+        labels: ['HVAC', 'Lighting', 'Equipment'],
+        datasets: [{ data: [55, 25, 20] }]
+    },
+    options: breakdownOptions
+});
+
+new Chart(document.getElementById('whCBreakdown'), {
+    type: 'doughnut',
+    data: {
+        labels: ['HVAC', 'Lighting', 'Equipment'],
+        datasets: [{ data: [65, 20, 15] }]
+    },
+    options: breakdownOptions
+});
+</script>
+
+
+</body>
+</html>
